@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 
 export default function Signup({ navigation }) {
   const [formData, setFormData] = useState({
-    username:"", firstName:"", lastName:"", mobile:"",
-    password:"", confirmPassword:""
+    username: "", firstName: "", lastName: "", flatNumber: "", block: "", mobile: "",
+    password: "", confirmPassword: ""
   });
 
   const [fieldErrors, setFieldErrors] = useState([]);
@@ -25,18 +26,28 @@ export default function Signup({ navigation }) {
     setLoading(true);
 
     try {
-      const res = await fetch("http://192.168.1.2:8080/book-amenities/user", {
-        method:"POST",
-        headers:{ "Content-Type":"application/json" },
-        body:JSON.stringify(formData)
+      console.log("calling Api");
+      const res = await fetch("http://192.168.0.9:8080/book-amenities/user", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData)
       });
+      console.log("Form data" + formData);
 
       const data = await res.json();
-      
+      console.log(data);
+
 
       if (!res.ok) {
-        if (data.details) setFieldErrors(data.details);
-        // setErrorMsg(data.message);
+        // Field level validation (show near inputs)
+        if (data.details) {
+          setFieldErrors(data.details);    // For individual field errors
+        }
+
+        // General error (single message)
+        if (data.message) {
+          setErrorMsg(data.message);       // Show top-level error message
+        }
         setLoading(false);
         return;
       }
@@ -45,15 +56,24 @@ export default function Signup({ navigation }) {
       navigation.navigate("Login");
 
     } catch (err) {
+      //setLoading(false);
       setErrorMsg("Network Error");
     }
   };
 
   return (
     <View style={styles.container}>
+      {/* --- Back Icon Button --- */}
+      <TouchableOpacity
+        style={{ position: "absolute", top: 60, left: 20 }}
+        onPress={() => navigation.navigate("Home")}>
+        <Ionicons name="arrow-back" size={28} color="white" />
+      </TouchableOpacity>
+
+
       <Text style={styles.title}>Create Account</Text>
-      
-      {["username","firstName","lastName","mobile","password","confirmPassword"].map((item) => (
+
+      {["username", "firstName", "lastName", "flatNumber", "block", "mobile", "password", "confirmPassword"].map((item) => (
         <TextInput
           key={item}
           style={styles.input}
@@ -61,25 +81,25 @@ export default function Signup({ navigation }) {
           placeholderTextColor="#ccc"
           secureTextEntry={item.includes("password")}
           value={formData[item]}
-          onChangeText={(v)=>handleChange(item,v)}
+          onChangeText={(v) => handleChange(item, v)}
         />
       ))}
 
       {errorMsg ? <Text style={styles.error}>{errorMsg}</Text> : null}
       {Object.keys(fieldErrors).length > 0 &&
-  Object.keys(fieldErrors).map((k) => (
-    <Text key={k} style={styles.error}>
-      {fieldErrors[k]}
-    </Text>
-  ))
-}
+        Object.keys(fieldErrors).map((k) => (
+          <Text key={k} style={styles.error}>
+            {fieldErrors[k]}
+          </Text>
+        ))
+      }
 
       <TouchableOpacity style={styles.button} onPress={handleSignup}>
         {/* <Text style={styles.buttonText}>Sign Up</Text> */}
         <Text style={styles.buttonText}>{loading ? "Creating..." : "Sign Up"}</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity onPress={()=>navigation.navigate("Login")}>
+      <TouchableOpacity onPress={() => navigation.navigate("Login")}>
         <Text style={styles.link}>Already have an account? Login</Text>
       </TouchableOpacity>
     </View>
@@ -87,11 +107,11 @@ export default function Signup({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container:{ flex:1, justifyContent:"center", alignItems:"center", backgroundColor:"#001233", padding:20 },
-  title:{ fontSize:26, fontWeight:"bold", color:"white", marginBottom:25 },
-  input:{ backgroundColor:"#ffffff22", width:"90%", padding:12, borderRadius:8, marginBottom:10, color:"white" },
-  button:{ backgroundColor:"#0077ff", width:"90%", padding:15, alignItems:"center", borderRadius:8, marginTop:10 },
-  buttonText:{ color:"white", fontSize:18, fontWeight:"bold" },
-  error:{ color:"red", marginBottom:10 },
-  link:{ color:"#4da3ff", marginTop:15 }
+  container: { flex: 1, justifyContent: "flex-start", alignItems: "center", backgroundColor: "#082761ff", padding: 20, paddingTop: 140 },
+  title: { fontSize: 26, fontWeight: "bold", color: "white", marginBottom: 25 },
+  input: { backgroundColor: "#ffffff22", width: "90%", padding: 12, borderRadius: 8, marginBottom: 10, color: "white" },
+  button: { backgroundColor: "#0077ff", width: "90%", padding: 15, alignItems: "center", borderRadius: 8, marginTop: 10 },
+  buttonText: { color: "white", fontSize: 18, fontWeight: "bold" },
+  error: { color: "red", marginBottom: 10 },
+  link: { color: "#4da3ff", marginTop: 15 }
 });

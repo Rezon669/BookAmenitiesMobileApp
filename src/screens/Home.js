@@ -8,7 +8,8 @@ export default function HomeScreen({ navigation }) {
     { name: "Badminton Court", img: require("../../assets/images/badminton.jpg") },
     { name: "BasketBall Court", img: require("../../assets/images/basketball.jpg") },
     { name: "Table Tennis", img: require("../../assets/images/tabletennis.jpg") },
-    { name: "Convention Hall", img: require("../../assets/images/conventionhall.jpg") }
+    { name: "Convention Hall", img: require("../../assets/images/conventionhall.jpg") },
+    { name: "Guest Rooms", img: require("../../assets/images/guestrooms.jpg") },
   ];
 
   return (
@@ -25,7 +26,7 @@ export default function HomeScreen({ navigation }) {
       </View>
 
       <View style={styles.row}>
-        {amenities.slice(3, 5).map(item => (
+        {amenities.slice(3, 6).map(item => (
           <View style={styles.card} key={item.name}>
             <Image source={item.img} style={styles.image} />
             <Text style={styles.title}>{item.name}</Text>
@@ -44,7 +45,7 @@ export default function HomeScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { backgroundColor: "#001233", padding: 20 },
+  container: { backgroundColor: "#082761ff", padding: 20 },
   header: { marginTop: 50, fontSize: 28, fontWeight: "bold", color: "white", textAlign: "center", marginBottom: 30 },
   row: { flexDirection: "row", justifyContent: "center", flexWrap: "wrap" },
   card: { backgroundColor: "rgba(255,255,255,0.1)", margin: 10, borderRadius: 10, width: 150, overflow: "hidden" },

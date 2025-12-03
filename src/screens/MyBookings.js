@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const API_BASE = "http://192.168.1.2:8080/book-amenities"; // 🔁 change to your IP
+const API_BASE = "http://192.168.0.9:8080/book-amenities"; // 🔁 change to your IP
 
 export default function MyBookings() {
   const [userId, setUserId] = useState(null);
@@ -369,7 +369,7 @@ export default function MyBookings() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: "#001233",
+    backgroundColor: "#082761ff",
   },
   container: {
     padding: 16,
@@ -411,7 +411,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     backgroundColor: "rgba(255,255,255,0.08)",
     borderRadius: 16,
-    padding: 12,
+    padding: 10,
   },
   sectionTitle: {
     color: "#e5e7eb",
