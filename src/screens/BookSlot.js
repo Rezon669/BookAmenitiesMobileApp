@@ -5,12 +5,28 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { Platform } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import { useRoute } from "@react-navigation/native";
 
 
 
 export default function BookSlot() {
   const [amenityOpen, setAmenityOpen] = useState(false);
   const [amenityName, setAmenityName] = useState(null);
+  const route = useRoute();
+  const booking = route.params?.booking;
+
+  useEffect(() => {
+    if (booking) {
+      setAmenityName(booking.amenityName);
+      setDate(booking.bookingDate);
+      setStartTime(booking.startTime);
+      setEndTime(booking.endTime);
+      setSlot(booking.slot);
+      setRoom(booking.room);
+    }
+  }, [booking]);
+
+
   const [amenityItems, setAmenityItems] = useState([
     { label: "Swimming Pool", value: "Swimming Pool" },
     { label: "Badminton Court", value: "Badminton Court" },
@@ -27,14 +43,14 @@ export default function BookSlot() {
   useEffect(() => {
     if (amenityName === "Convention Hall") {
       setSlotItems([
-        { label: "Slot 1", value: "Slot 1" },
-        { label: "Slot 2", value: "Slot 2" }
+        { label: "Slot 1 (03:00 AM - 12:00 PM)", value: "Slot 1" },
+        { label: "Slot 2 (03:00 PM - 12:00 AM)", value: "Slot 2" }
       ])
     } else if (amenityName === "Guest Rooms") {
       setSlotItems([
-        { label: "Morning", value: "Morning" },
-        { label: "Night", value: "Night" },
-        { label: "Full Day", value: "Full Day" }
+        { label: "Morning (06:00 AM - 06:00 PM)", value: "Morning" },
+        { label: "Night (06:00 PM - 06:00 AM)", value: "Night" },
+        { label: "Full Day (06:00 AM - 06:00 AM)", value: "Full Day" }
       ]);
     } else {
       setSlotItems([]);
@@ -119,7 +135,7 @@ export default function BookSlot() {
 
 
     try {
-      const response = await fetch("http://192.168.0.9:8080/book-amenities/booking", {
+      const response = await fetch("http://65.2.73.226:8080/book-amenities/booking", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -133,8 +149,7 @@ export default function BookSlot() {
           endTime: amenityName === "Convention Hall" || amenityName === "Guest Rooms" ? null : endTime,
           slot,
           room
-        })
-        ,
+        }),
       });
 
       const data = await response.json();

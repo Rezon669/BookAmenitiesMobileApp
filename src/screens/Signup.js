@@ -27,12 +27,12 @@ export default function Signup({ navigation }) {
 
     try {
       console.log("calling Api");
-      const res = await fetch("http://192.168.0.9:8080/book-amenities/user", {
+      const res = await fetch("http://65.2.73.226:8080/book-amenities/user", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData)
       });
-      console.log("Form data" + formData);
+      console.log(formData);
 
       const data = await res.json();
       console.log(data);

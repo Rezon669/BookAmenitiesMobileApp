@@ -19,7 +19,7 @@ export default function Dashboard({ navigation }) {
     const token = await AsyncStorage.getItem("token");
 
     try {
-      const res = await fetch(`http://192.168.0.9:8080/book-amenities/user/${userId}`, {
+      const res = await fetch(`http://65.2.73.226:8080/book-amenities/user/${userId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -30,12 +30,24 @@ export default function Dashboard({ navigation }) {
     }
   };
 
+  const confirmLogout = () => {
+  Alert.alert(
+    "Logout",
+    "Are you sure you want to logout?",
+    [
+      { text: "Cancel", style: "cancel" },
+      { text: "Logout", style: "destructive", onPress: () => handleLogout() },
+    ],
+    { cancelable: true }
+  );
+};
+
 
   const handleLogout = async () => {
     const token = await AsyncStorage.getItem("token");
 
     try {
-      await fetch("http://192.168.0.9:8080/book-amenities/logout", {
+      await fetch("http://65.2.73.226:8080/book-amenities/logout", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -55,6 +67,55 @@ export default function Dashboard({ navigation }) {
     }
   };
 
+  const confirmDeleteAccount = () => {
+  Alert.alert(
+    "Delete Account",
+    "This will permanently delete your account and all bookings. Are you sure?",
+    [
+      { text: "Cancel", style: "cancel" },
+      { text: "Delete", style: "destructive", onPress: () => deleteAccount() },
+    ],
+    { cancelable: true }
+  );
+};
+
+const deleteAccount = async () => {
+  const userId = await AsyncStorage.getItem("userId");
+  const token = await AsyncStorage.getItem("token");
+
+  try {
+    const res = await fetch(
+      `http://65.2.73.226:8080/book-amenities/user/${userId}`,
+      {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    if (!res.ok) {
+      console.log("Delete failed status:", res.status);
+      Alert.alert("Error", "Unable to delete account. Please try again.");
+      return;
+    }
+
+    await AsyncStorage.removeItem("userId");
+    await AsyncStorage.removeItem("token");
+
+    Alert.alert("Account deleted", "Your account has been deleted.", [
+      {
+        text: "OK",
+        onPress: () => navigation.replace("Home"),
+      },
+    ]);
+  } catch (err) {
+    console.log("Delete account error", err);
+    Alert.alert("Error", "Something went wrong. Please try again.");
+  }
+};
+
+
   return (
     <View style={styles.container}>
 
@@ -63,9 +124,20 @@ export default function Dashboard({ navigation }) {
       <View style={styles.headerRow}>
         {/* <Text style={styles.headerTitle}>Dashboard</Text> */}
 
-        <TouchableOpacity onPress={() => setProfileVisible(true)}>
-          <Ionicons name="person-circle-outline" size={38} color="white" />
-        </TouchableOpacity>
+        <View style={{ flexDirection: "row", alignItems: "center" }}>
+          <TouchableOpacity onPress={() => setProfileVisible(true)} style={{ marginRight: 15 }}>
+            <Ionicons name="person-circle-outline" size={38} color="white" />
+          </TouchableOpacity>
+        </View>
+         <View style={styles.headerRightIcons}>
+    <TouchableOpacity onPress={confirmDeleteAccount} style={{ marginRight: 16 }}>
+      <Ionicons name="trash-outline" size={30} color="#c76863ff" />
+    </TouchableOpacity>
+
+    <TouchableOpacity onPress={confirmLogout}>
+      <Ionicons name="exit-outline" size={30} color="#FF3B30" />
+    </TouchableOpacity>
+  </View>
       </View>
 
       {/* Tabs */}
@@ -91,35 +163,35 @@ export default function Dashboard({ navigation }) {
       </View>
 
       <Modal
-  visible={profileVisible}
-  transparent={true}
-  animationType="fade"
-  onRequestClose={() => setProfileVisible(false)}
->
-  <View style={styles.modalOverlay}>
-    <View style={styles.modalContainer}>
-      <Text style={styles.modalTitle}>
-        {userDetails.firstName} {userDetails.lastName}
-      </Text>
-      <Text style={styles.modalText}>Flat: {userDetails.flatNumber}</Text>
-      <Text style={styles.modalText}>Block: {userDetails.block}</Text>
-      <Text style={styles.modalText}>Mobile: {userDetails.mobile}</Text>
-
-      <TouchableOpacity
-        style={styles.closeButton}
-        onPress={() => setProfileVisible(false)}
+        visible={profileVisible}
+        transparent={true}
+        animationType="fade"
+        onRequestClose={() => setProfileVisible(false)}
       >
-        <Text style={{ color: "white", fontWeight: "600" }}>Close</Text>
-      </TouchableOpacity>
-    </View>
-  </View>
-</Modal>
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContainer}>
+            <Text style={styles.modalTitle}>
+              {userDetails.firstName} {userDetails.lastName}
+            </Text>
+            <Text style={styles.modalText}>Flat: {userDetails.flatNumber}</Text>
+            <Text style={styles.modalText}>Block: {userDetails.block}</Text>
+            <Text style={styles.modalText}>Mobile: {userDetails.mobile}</Text>
+
+            <TouchableOpacity
+              style={styles.closeButton}
+              onPress={() => setProfileVisible(false)}
+            >
+              <Text style={{ color: "white", fontWeight: "600" }}>Close</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
 
 
       {/* Logout Button Bottom */}
-      <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
+      {/* <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
         <Text style={styles.logoutButtonText}>Logout</Text>
-      </TouchableOpacity>
+      </TouchableOpacity> */}
     </View>
   );
 }
@@ -156,39 +228,45 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   headerRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingHorizontal: 20,
+    alignItems: "center",
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.6)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  modalContainer: {
+    width: 300,
+    backgroundColor: "#fff",
+    padding: 20,
+    borderRadius: 12,
+    alignItems: "center",
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: "700",
+    marginBottom: 10,
+  },
+  modalText: {
+    fontSize: 16,
+    marginVertical: 4,
+    fontWeight: "500",
+  },
+  closeButton: {
+    backgroundColor: "#0077ff",
+    marginTop: 15,
+    paddingVertical: 10,
+    paddingHorizontal: 30,
+    borderRadius: 8,
+  },
+  headerRightIcons: {
   flexDirection: "row",
   justifyContent: "space-between",
   paddingHorizontal: 20,
   alignItems: "center",
-},
-modalOverlay: {
-  flex: 1,
-  backgroundColor: "rgba(0,0,0,0.6)",
-  justifyContent: "center",
-  alignItems: "center",
-},
-modalContainer: {
-  width: 300,
-  backgroundColor: "#fff",
-  padding: 20,
-  borderRadius: 12,
-  alignItems: "center",
-},
-modalTitle: {
-  fontSize: 20,
-  fontWeight: "700",
-  marginBottom: 10,
-},
-modalText: {
-  fontSize: 16,
-  marginVertical: 4,
-  fontWeight: "500",
-},
-closeButton: {
-  backgroundColor: "#0077ff",
-  marginTop: 15,
-  paddingVertical: 10,
-  paddingHorizontal: 30,
-  borderRadius: 8,
 },
 });

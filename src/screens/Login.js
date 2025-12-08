@@ -20,7 +20,7 @@ export default function Login({ navigation }) {
     setLoading(true);
 
     try {
-      const response = await fetch("http://192.168.0.9:8080/book-amenities/login", {
+      const response = await fetch("http://65.2.73.226:8080/book-amenities/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password })
