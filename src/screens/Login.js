@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Ionicons } from "@expo/vector-icons";
 
 export default function Login({ navigation }) {
   const [username, setUsername] = useState("");
@@ -11,7 +12,6 @@ export default function Login({ navigation }) {
   const handleLogin = async () => {
     setErrorMsg("");
 
-    // Frontend validation
     if (!username || !password) {
       setErrorMsg("Username and Password are required");
       return;
@@ -20,7 +20,7 @@ export default function Login({ navigation }) {
     setLoading(true);
 
     try {
-      const response = await fetch("http://192.168.1.2:8080/book-amenities/login", {
+      const response = await fetch("http://65.2.73.226:8080/book-amenities/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password })
@@ -34,7 +34,6 @@ export default function Login({ navigation }) {
         return;
       }
 
-      // Store values in AsyncStorage
       await AsyncStorage.setItem("userId", String(data.userId));
       await AsyncStorage.setItem("token", data.token);
 
@@ -49,6 +48,14 @@ export default function Login({ navigation }) {
 
   return (
     <View style={styles.container}>
+      
+      {/* --- Back Icon Button --- */}
+      <TouchableOpacity
+        style={{ position: "absolute", top: 60, left: 20 }}
+        onPress={() => navigation.navigate("Home")}>
+        <Ionicons name="arrow-back" size={28} color="white" />
+      </TouchableOpacity>
+
       <Text style={styles.title}>Login</Text>
 
       <TextInput
@@ -86,14 +93,14 @@ const styles = StyleSheet.create({
     flex:1, 
     justifyContent:"flex-start",
     alignItems:"center",
-    backgroundColor:"#001233",
-    paddingTop:80,  // Moves login container UP
+    backgroundColor:"#082761ff",
+    paddingTop:140,
     padding:20 
   },
   title: { fontSize:30, fontWeight:"bold", color:"white", marginBottom:40 },
   input: { width:"90%", backgroundColor:"#ffffff22", padding:12, marginBottom:15, borderRadius:8, color:"white" },
   button: { backgroundColor:"#0077ff", width:"90%", padding:15, alignItems:"center", borderRadius:8, marginTop:10 },
   buttonText: { color:"white", fontSize:18, fontWeight:"bold" },
-  error: { color:"red", marginBottom:10 },
+  error: { color:"red", marginBottom:10, fontSize:15},
   link: { color:"#4da3ff", marginTop:15 }
 });

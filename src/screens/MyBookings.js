@@ -9,8 +9,9 @@ import {
   Alert,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Ionicons } from "@expo/vector-icons";
 
-const API_BASE = "http://192.168.1.2:8080/book-amenities"; // 🔁 change to your IP
+const API_BASE = "http://65.2.73.226:8080/book-amenities"; // 🔁 change to your IP
 
 export default function MyBookings() {
   const [userId, setUserId] = useState(null);
@@ -63,11 +64,11 @@ export default function MyBookings() {
 
   // After we have userId + token, load bookings
   useEffect(() => {
-  if (userId && token) {
-    fetchPastBookings(userId, token);
-    fetchCurrentBookings(userId, token);
-  }
-}, [userId, token]);
+    if (userId && token) {
+      fetchPastBookings(userId, token);
+      fetchCurrentBookings(userId, token);
+    }
+  }, [userId, token]);
 
 
   // ===== API CALLS =====
@@ -223,22 +224,24 @@ export default function MyBookings() {
             </View>
             <View style={styles.actionColumn}>
               <TouchableOpacity
-                style={[styles.smallButton, styles.editButton]}
                 onPress={() => {
                   setErrorMsg("");
                   setSuccessMsg("");
                   setEditBooking(b);
                 }}
+                style={{ marginBottom: 8 }}
               >
-                <Text style={styles.smallButtonText}>Edit</Text>
+                <TouchableOpacity onPress={() => {
+                  navigation.navigate("BookSlot", { booking: b });
+                }}></TouchableOpacity>
+                <Ionicons name="create-outline" size={28} color="#FACC15" />
               </TouchableOpacity>
-              <TouchableOpacity
-                style={[styles.smallButton, styles.deleteButton]}
-                onPress={() => deleteBooking(b.bookingId)}
-              >
-                <Text style={styles.smallButtonText}>Delete</Text>
+
+              <TouchableOpacity onPress={() => deleteBooking(b.bookingId)}>
+                <Ionicons name="trash-outline" size={28} color="#EF4444" />
               </TouchableOpacity>
             </View>
+
           </View>
         ))
       )}
@@ -369,7 +372,7 @@ export default function MyBookings() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: "#001233",
+    backgroundColor: "#082761ff",
   },
   container: {
     padding: 16,
@@ -411,7 +414,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     backgroundColor: "rgba(255,255,255,0.08)",
     borderRadius: 16,
-    padding: 12,
+    padding: 10,
   },
   sectionTitle: {
     color: "#e5e7eb",
