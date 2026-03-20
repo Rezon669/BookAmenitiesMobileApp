@@ -1,11 +1,12 @@
-import React, { useState, useEffect } from "react";
-import { View, Text, TextInput, TouchableOpacity, StyleSheet } from "react-native";
+import { useState, useEffect } from "react";
+import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import DropDownPicker from "react-native-dropdown-picker";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { Platform } from "react-native";
-import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { useRoute } from "@react-navigation/native";
+import BASE_URL from "../config/env.js"
+
 
 
 
@@ -135,7 +136,7 @@ export default function BookSlot() {
 
 
     try {
-      const response = await fetch("http://65.2.73.226:8080/book-amenities/booking", {
+      const response = await fetch(`${BASE_URL}/booking`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -173,7 +174,6 @@ export default function BookSlot() {
 
       <Text style={styles.title}>Book Slot</Text>
 
-      <Text style={styles.label}>Amenity</Text>
       <DropDownPicker
         open={amenityOpen}
         value={amenityName}
@@ -190,13 +190,12 @@ export default function BookSlot() {
         textStyle={{ color: "white" }}
         dropDownContainerStyle={[
           styles.dropdownContainer,   // merged styles
-          { backgroundColor: "#022e52ff" },  // override bg color
+          { backgroundColor: "rgb(19, 51, 121)" },  // override bg color
         ]}
       />
 
-      <Text style={styles.label}>Date</Text>
       <TouchableOpacity onPress={() => setShowDatePicker(true)} style={styles.input}>
-        <Text style={{ color: date ? "#fff" : "#f1ebebff" }}>
+        <Text style={{ color: date ? "#fff" : "rgb(230, 234, 243)" }}>
           {date ? date : "Select Date"}
         </Text>
       </TouchableOpacity>
@@ -216,7 +215,6 @@ export default function BookSlot() {
 
       {amenityName !== "Convention Hall" && amenityName !== "Guest Rooms" && (
         <>
-          <Text style={styles.label}>Start Time</Text>
           <DropDownPicker
             open={startOpen}
             value={startTime}
@@ -225,20 +223,19 @@ export default function BookSlot() {
             zIndexInverse={2000}
             setOpen={setStartOpen}
             setValue={setStartTime}
-            placeholder="Select Time"
+            placeholder="Start Time"
             style={styles.dropdown}
             listMode="SCROLLVIEW"
             nestedScrollEnabled={true}
             textStyle={{ color: "white" }}
             dropDownContainerStyle={[
               styles.dropdownContainer,   // merged styles
-              { backgroundColor: "#022e52ff" },  // override bg color
+              { backgroundColor: "rgb(19, 51, 121)" },  // override bg color
             ]}
           />
 
           <View style={{ marginBottom: startOpen ? 180 : 10 }} />
 
-          <Text style={styles.label}>End Time</Text>
           <DropDownPicker
             open={endOpen}
             value={endTime}
@@ -247,14 +244,14 @@ export default function BookSlot() {
             zIndexInverse={3000}
             setOpen={setEndOpen}
             setValue={setEndTime}
-            placeholder="Select Time"
+            placeholder="End Time"
             style={styles.dropdown}
             listMode="SCROLLVIEW"
             nestedScrollEnabled={true}
             textStyle={{ color: "white" }}
             dropDownContainerStyle={[
               styles.dropdownContainer,   // merged styles
-              { backgroundColor: "#022e52ff" },  // override bg color
+              { backgroundColor: "rgb(19, 51, 121)" },  // override bg color
             ]}
           />
         </>
@@ -264,7 +261,7 @@ export default function BookSlot() {
       {(amenityName === "Convention Hall" || amenityName === "Guest Rooms" ) && (
         <>
         <View style={{ marginBottom: (slotOpen || roomOpen) ? 10 : 10 }} />
-          <Text style={styles.label}>Slot</Text>
+          
           <DropDownPicker
             open={slotOpen}
             value={slot}
@@ -280,7 +277,7 @@ export default function BookSlot() {
             textStyle={{ color: "white" }}
             dropDownContainerStyle={[
               styles.dropdownContainer,   // merged styles
-              { backgroundColor: "#022e52ff" },  // override bg color
+              { backgroundColor: "rgb(19, 51, 121)" },  // override bg color
             ]}
           />
         </>
@@ -289,7 +286,7 @@ export default function BookSlot() {
       {amenityName === "Guest Rooms" && (
         <>
         <View style={{ marginBottom: slotOpen ? 80 : 10 }} />
-          <Text style={styles.label}>Room Number</Text>
+          
           <DropDownPicker
             open={roomOpen}
             value={room}
@@ -298,14 +295,14 @@ export default function BookSlot() {
             zIndexInverse={2000}
             setOpen={setRoomOpen}
             setValue={setRoom}
-            placeholder="Select Room Number"
+            placeholder="Room Number"
             style={styles.dropdown}
             listMode="SCROLLVIEW"
             nestedScrollEnabled={true}
             textStyle={{ color: "white" }}
             dropDownContainerStyle={[
               styles.dropdownContainer,   // merged styles
-              { backgroundColor: "#022e52ff" },  // override bg color
+              { backgroundColor: "rgb(19, 51, 121)" },  // override bg color
             ]}
           />
         </>
@@ -324,13 +321,13 @@ export default function BookSlot() {
 }
 
 const styles = StyleSheet.create({
-  container: { paddingTop: 50, backgroundColor: "#082761ff", padding: 30 },
+  container: { paddingTop: 50, padding: 30 },
   title: { color: "#fff", fontSize: 23, fontWeight: "700", textAlign: "center", marginBottom: 20 },
   label: { color: "#fff", marginTop: 12, fontSize: 16 },
-  input: { backgroundColor: "#ffffff22", padding: 12, color: "white", borderRadius: 12, marginTop: 6 },
-  dropdown: { backgroundColor: "#ffffff22", borderColor: "#ffffff33", marginTop: 6 },
+  input: { backgroundColor: "#ffffff22", padding: 15, color: "white", borderRadius: 12, marginTop: 15 , marginBottom: 8},
+  dropdown: { backgroundColor: "#ffffff22", borderColor: "#ffffff33", marginTop: 8 },
   dropdownContainer: { backgroundColor: "#f3ededfb", borderColor: "#ffffff33" },
-  button: { backgroundColor: "#0077ff", padding: 15, borderRadius: 12, marginTop: 25 },
+  button: { backgroundColor: "#0077ff", padding: 12, borderRadius: 12, marginTop: 25 },
   buttonText: { color: "#fff", fontSize: 18, fontWeight: "bold", textAlign: "center" },
   error: { color: "red", textAlign: "center", marginTop: 10 },
   datePickerContainer: {

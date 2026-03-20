@@ -4,6 +4,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import BookSlot from "./BookSlot";
 import MyBookings from "./MyBookings";
 import { Ionicons } from "@expo/vector-icons";
+import BASE_URL from "../config/env.js"
+import GradientScreen from "../components/GradientScreen";
 
 export default function Dashboard({ navigation }) {
   const [activeTab, setActiveTab] = useState("book");
@@ -19,7 +21,7 @@ export default function Dashboard({ navigation }) {
     const token = await AsyncStorage.getItem("token");
 
     try {
-      const res = await fetch(`http://65.2.73.226:8080/book-amenities/user/${userId}`, {
+      const res = await fetch(`${BASE_URL}/user/${userId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -31,23 +33,23 @@ export default function Dashboard({ navigation }) {
   };
 
   const confirmLogout = () => {
-  Alert.alert(
-    "Logout",
-    "Are you sure you want to logout?",
-    [
-      { text: "Cancel", style: "cancel" },
-      { text: "Logout", style: "destructive", onPress: () => handleLogout() },
-    ],
-    { cancelable: true }
-  );
-};
+    Alert.alert(
+      "Logout",
+      "Are you sure you want to logout?",
+      [
+        { text: "Cancel", style: "cancel" },
+        { text: "Logout", style: "destructive", onPress: () => handleLogout() },
+      ],
+      { cancelable: true }
+    );
+  };
 
 
   const handleLogout = async () => {
     const token = await AsyncStorage.getItem("token");
 
     try {
-      await fetch("http://65.2.73.226:8080/book-amenities/logout", {
+      await fetch(`${BASE_URL}/logout`, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -68,136 +70,136 @@ export default function Dashboard({ navigation }) {
   };
 
   const confirmDeleteAccount = () => {
-  Alert.alert(
-    "Delete Account",
-    "This will permanently delete your account and all bookings. Are you sure?",
-    [
-      { text: "Cancel", style: "cancel" },
-      { text: "Delete", style: "destructive", onPress: () => deleteAccount() },
-    ],
-    { cancelable: true }
-  );
-};
-
-const deleteAccount = async () => {
-  const userId = await AsyncStorage.getItem("userId");
-  const token = await AsyncStorage.getItem("token");
-
-  try {
-    const res = await fetch(
-      `http://65.2.73.226:8080/book-amenities/user/${userId}`,
-      {
-        method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      }
+    Alert.alert(
+      "Delete Account",
+      "This will permanently delete your account and all bookings. Are you sure?",
+      [
+        { text: "Cancel", style: "cancel" },
+        { text: "Delete", style: "destructive", onPress: () => deleteAccount() },
+      ],
+      { cancelable: true }
     );
+  };
 
-    if (!res.ok) {
-      console.log("Delete failed status:", res.status);
-      Alert.alert("Error", "Unable to delete account. Please try again.");
-      return;
+  const deleteAccount = async () => {
+    const userId = await AsyncStorage.getItem("userId");
+    const token = await AsyncStorage.getItem("token");
+
+    try {
+      const res = await fetch(
+        `${BASE_URL}/user/${userId}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (!res.ok) {
+        console.log("Delete failed status:", res.status);
+        Alert.alert("Error", "Unable to delete account. Please try again.");
+        return;
+      }
+
+      await AsyncStorage.removeItem("userId");
+      await AsyncStorage.removeItem("token");
+
+      Alert.alert("Account deleted", "Your account has been deleted.", [
+        {
+          text: "OK",
+          onPress: () => navigation.replace("Home"),
+        },
+      ]);
+    } catch (err) {
+      console.log("Delete account error", err);
+      Alert.alert("Error", "Something went wrong. Please try again.");
     }
-
-    await AsyncStorage.removeItem("userId");
-    await AsyncStorage.removeItem("token");
-
-    Alert.alert("Account deleted", "Your account has been deleted.", [
-      {
-        text: "OK",
-        onPress: () => navigation.replace("Home"),
-      },
-    ]);
-  } catch (err) {
-    console.log("Delete account error", err);
-    Alert.alert("Error", "Something went wrong. Please try again.");
-  }
-};
+  };
 
 
   return (
-    <View style={styles.container}>
+    <GradientScreen>
+      <View style={styles.container}>
 
-      <Text style={styles.headerTitle}>Dashboard</Text>
+        <Text style={styles.headerTitle}>Dashboard</Text>
 
-      <View style={styles.headerRow}>
-        {/* <Text style={styles.headerTitle}>Dashboard</Text> */}
+        <View style={styles.headerRow}>
 
-        <View style={{ flexDirection: "row", alignItems: "center" }}>
-          <TouchableOpacity onPress={() => setProfileVisible(true)} style={{ marginRight: 15 }}>
-            <Ionicons name="person-circle-outline" size={38} color="white" />
-          </TouchableOpacity>
-        </View>
-         <View style={styles.headerRightIcons}>
-    <TouchableOpacity onPress={confirmDeleteAccount} style={{ marginRight: 16 }}>
-      <Ionicons name="trash-outline" size={30} color="#c76863ff" />
-    </TouchableOpacity>
+          <View style={{ flexDirection: "row", alignItems: "center" }}>
+            <TouchableOpacity onPress={() => setProfileVisible(true)} style={{ marginRight: 15 }}>
+              <Ionicons name="person-circle-outline" size={38} color="white" />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headerRightIcons}>
+            <TouchableOpacity onPress={confirmDeleteAccount} style={{ marginRight: 16 }}>
+              <Ionicons name="trash-outline" size={30} color="#c76863ff" />
+            </TouchableOpacity>
 
-    <TouchableOpacity onPress={confirmLogout}>
-      <Ionicons name="exit-outline" size={30} color="#FF3B30" />
-    </TouchableOpacity>
-  </View>
-      </View>
-
-      {/* Tabs */}
-      <View style={styles.tabContainer}>
-        <TouchableOpacity
-          style={[styles.tabButton, activeTab === "book" && styles.activeTab]}
-          onPress={() => setActiveTab("book")}
-        >
-          <Text style={styles.tabText}>Book</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={[styles.tabButton, activeTab === "myBookings" && styles.activeTab]}
-          onPress={() => setActiveTab("myBookings")}
-        >
-          <Text style={styles.tabText}>My Bookings</Text>
-        </TouchableOpacity>
-      </View>
-
-      {/* Content Rendering */}
-      <View style={{ flex: 1 }}>
-        {activeTab === "book" ? <BookSlot /> : <MyBookings />}
-      </View>
-
-      <Modal
-        visible={profileVisible}
-        transparent={true}
-        animationType="fade"
-        onRequestClose={() => setProfileVisible(false)}
-      >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalContainer}>
-            <Text style={styles.modalTitle}>
-              {userDetails.firstName} {userDetails.lastName}
-            </Text>
-            <Text style={styles.modalText}>Flat: {userDetails.flatNumber}</Text>
-            <Text style={styles.modalText}>Block: {userDetails.block}</Text>
-            <Text style={styles.modalText}>Mobile: {userDetails.mobile}</Text>
-
-            <TouchableOpacity
-              style={styles.closeButton}
-              onPress={() => setProfileVisible(false)}
-            >
-              <Text style={{ color: "white", fontWeight: "600" }}>Close</Text>
+            <TouchableOpacity onPress={confirmLogout}>
+              <Ionicons name="exit-outline" size={30} color="#FF3B30" />
             </TouchableOpacity>
           </View>
         </View>
-      </Modal>
+
+        {/* Tabs */}
+        <View style={styles.tabContainer}>
+          <TouchableOpacity
+            style={[styles.tabButton, activeTab === "book" && styles.activeTab]}
+            onPress={() => setActiveTab("book")}
+          >
+            <Text style={styles.tabText}>Book</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[styles.tabButton, activeTab === "myBookings" && styles.activeTab]}
+            onPress={() => setActiveTab("myBookings")}
+          >
+            <Text style={styles.tabText}>My Bookings</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Content Rendering */}
+        <View style={{ flex: 1 }}>
+          {activeTab === "book" ? <BookSlot /> : <MyBookings />}
+        </View>
+
+        <Modal
+          visible={profileVisible}
+          transparent={true}
+          animationType="fade"
+          onRequestClose={() => setProfileVisible(false)}
+        >
+          <View style={styles.modalOverlay}>
+            <View style={styles.modalContainer}>
+              <Text style={styles.modalTitle}>
+                {userDetails.firstName} {userDetails.lastName}
+              </Text>
+              <Text style={styles.modalText}>Mobile: {userDetails.mobile}</Text>
+              <Text style={styles.modalText}>Block: {userDetails.block}</Text>
+              <Text style={styles.modalText}>Flat: {userDetails.flatNumber}</Text>
+              <TouchableOpacity
+                style={styles.closeButton}
+                onPress={() => setProfileVisible(false)}
+              >
+                <Text style={{ color: "white", fontWeight: "600" }}>Close</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </Modal>
 
 
-      {/* Logout Button Bottom */}
-      {/* <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
+        {/* Logout Button Bottom */}
+        {/* <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
         <Text style={styles.logoutButtonText}>Logout</Text>
       </TouchableOpacity> */}
-    </View>
+      </View>
+    </GradientScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#082761ff", paddingTop: 50 },
+  container: { flex: 1, paddingTop: 50 },
   headerTitle: { color: "white", fontSize: 24, fontWeight: "700", textAlign: "center" },
 
   tabContainer: { flexDirection: "row", justifyContent: "center", marginTop: 20 },
@@ -241,7 +243,7 @@ const styles = StyleSheet.create({
   },
   modalContainer: {
     width: 300,
-    backgroundColor: "#fff",
+    backgroundColor: "#6fabe0",
     padding: 20,
     borderRadius: 12,
     alignItems: "center",
@@ -264,9 +266,9 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   headerRightIcons: {
-  flexDirection: "row",
-  justifyContent: "space-between",
-  paddingHorizontal: 20,
-  alignItems: "center",
-},
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingHorizontal: 20,
+    alignItems: "center",
+  },
 });
