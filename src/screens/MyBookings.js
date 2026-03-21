@@ -10,8 +10,7 @@ import {
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "@expo/vector-icons";
-
-const API_BASE = "http://65.2.73.226:8080/book-amenities"; // 🔁 change to your IP
+import BASE_URL from "../config/env.js"
 
 export default function MyBookings() {
   const [userId, setUserId] = useState(null);
@@ -75,7 +74,7 @@ export default function MyBookings() {
 
   const fetchPastBookings = async (id = userId, t = token) => {
     try {
-      const res = await fetch(`${API_BASE}/booking/past/${id}`, {
+      const res = await fetch(`${BASE_URL}/booking/past/${id}`, {
         headers: { Authorization: `Bearer ${t}` },
       });
       const data = await res.json();
@@ -87,7 +86,7 @@ export default function MyBookings() {
 
   const fetchCurrentBookings = async (id = userId, t = token) => {
     try {
-      const res = await fetch(`${API_BASE}/booking/upcoming/${id}`, {
+      const res = await fetch(`${BASE_URL}/booking/upcoming/${id}`, {
         headers: { Authorization: `Bearer ${t}` },
       });
       const data = await res.json();
@@ -109,7 +108,7 @@ export default function MyBookings() {
           onPress: async () => {
             try {
               const res = await fetch(
-                `${API_BASE}/booking/${bookingId}/user/${userId}`,
+                `${BASE_URL}/booking/${bookingId}/user/${userId}`,
                 {
                   method: "DELETE",
                   headers: { Authorization: `Bearer ${token}` },
@@ -144,7 +143,7 @@ export default function MyBookings() {
 
     try {
       const res = await fetch(
-        `${API_BASE}/booking/${editBooking.bookingId}`,
+        `${BASE_URL}/booking/${editBooking.bookingId}`,
         {
           method: "PUT",
           headers: {
@@ -234,11 +233,11 @@ export default function MyBookings() {
                 <TouchableOpacity onPress={() => {
                   navigation.navigate("BookSlot", { booking: b });
                 }}></TouchableOpacity>
-                <Ionicons name="create-outline" size={28} color="#FACC15" />
+                <Ionicons name="create-outline" size={22} color="#FACC15" />
               </TouchableOpacity>
 
               <TouchableOpacity onPress={() => deleteBooking(b.bookingId)}>
-                <Ionicons name="trash-outline" size={28} color="#EF4444" />
+                <Ionicons name="trash-outline" size={22} color="#EF4444" />
               </TouchableOpacity>
             </View>
 
@@ -371,8 +370,7 @@ export default function MyBookings() {
 
 const styles = StyleSheet.create({
   screen: {
-    flex: 1,
-    backgroundColor: "#082761ff",
+    flex: 1
   },
   container: {
     padding: 16,

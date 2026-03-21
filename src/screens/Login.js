@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "@expo/vector-icons";
+import BASE_URL from "../config/env.js"
+import GradientScreen from "../components/GradientScreen";
 
 export default function Login({ navigation }) {
   const [username, setUsername] = useState("");
@@ -20,7 +22,7 @@ export default function Login({ navigation }) {
     setLoading(true);
 
     try {
-      const response = await fetch("http://65.2.73.226:8080/book-amenities/login", {
+      const response = await fetch(`${BASE_URL}/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password })
@@ -47,6 +49,7 @@ export default function Login({ navigation }) {
   };
 
   return (
+    <GradientScreen>
     <View style={styles.container}>
       
       {/* --- Back Icon Button --- */}
@@ -85,6 +88,7 @@ export default function Login({ navigation }) {
         <Text style={styles.link}>Don't have an account? Sign Up</Text>
       </TouchableOpacity>
     </View>
+    </GradientScreen>
   );
 }
 
@@ -93,14 +97,13 @@ const styles = StyleSheet.create({
     flex:1, 
     justifyContent:"flex-start",
     alignItems:"center",
-    backgroundColor:"#082761ff",
     paddingTop:140,
     padding:20 
   },
   title: { fontSize:30, fontWeight:"bold", color:"white", marginBottom:40 },
   input: { width:"90%", backgroundColor:"#ffffff22", padding:12, marginBottom:15, borderRadius:8, color:"white" },
-  button: { backgroundColor:"#0077ff", width:"90%", padding:15, alignItems:"center", borderRadius:8, marginTop:10 },
+  button: { backgroundColor:"#0077ff", width:"90%", padding:12, alignItems:"center", borderRadius:8, marginTop:8 },
   buttonText: { color:"white", fontSize:18, fontWeight:"bold" },
   error: { color:"red", marginBottom:10, fontSize:15},
-  link: { color:"#4da3ff", marginTop:15 }
+  link: { color:"#c0d6ed", marginTop:15 }
 });
