@@ -49,7 +49,7 @@ export default function HomeScreen({ navigation }) {
 const styles = StyleSheet.create({
   container: {
     padding: 20,
-    alignItems: "center"   // center content nicely
+    alignItems: "center"
   },
 
   header: {
@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
   },
 
   card: {
-    backgroundColor: "#0843e6", // replace invalid CSS
+    backgroundColor: "#0843e6",
     margin: 10,
     borderRadius: 10,
     width: 150,

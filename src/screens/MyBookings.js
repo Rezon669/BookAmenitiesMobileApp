@@ -46,7 +46,6 @@ export default function MyBookings() {
   };
   const timeSlots = generateTimeSlots();
 
-  // Load userId + token once
   useEffect(() => {
     const loadAuth = async () => {
       try {
@@ -61,16 +60,13 @@ export default function MyBookings() {
     loadAuth();
   }, []);
 
-  // After we have userId + token, load bookings
+ 
   useEffect(() => {
     if (userId && token) {
       fetchPastBookings(userId, token);
       fetchCurrentBookings(userId, token);
     }
   }, [userId, token]);
-
-
-  // ===== API CALLS =====
 
   const fetchPastBookings = async (id = userId, t = token) => {
     try {
@@ -136,7 +132,7 @@ export default function MyBookings() {
     const body = {
       userId,
       amenityName: editBooking.amenityName,
-      bookingDate: editBooking.bookingDate, // format "dd-MM-yyyy"
+      bookingDate: editBooking.bookingDate,
       startTime: editBooking.startTime,
       endTime: editBooking.endTime,
     };
@@ -168,8 +164,6 @@ export default function MyBookings() {
       setErrorMsg("Failed to update booking");
     }
   };
-
-  // ===== RENDER HELPERS =====
 
   const renderPastBookings = () => (
     <View style={styles.cardContainer}>
@@ -320,8 +314,6 @@ export default function MyBookings() {
       </View>
     );
   };
-
-  // ===== MAIN RENDER =====
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.container}>

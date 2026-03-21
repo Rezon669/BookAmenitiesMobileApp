@@ -7,9 +7,6 @@ import { Platform } from "react-native";
 import { useRoute } from "@react-navigation/native";
 import BASE_URL from "../config/env.js"
 
-
-
-
 export default function BookSlot() {
   const [amenityOpen, setAmenityOpen] = useState(false);
   const [amenityName, setAmenityName] = useState(null);
@@ -91,11 +88,10 @@ export default function BookSlot() {
   const onDateChange = (event, selectedDate) => {
     setShowDatePicker(false);
     if (selectedDate) {
-      const d = selectedDate.toISOString().split("T")[0];  // yyyy-mm-dd
+      const d = selectedDate.toISOString().split("T")[0];
       setDate(d);
     }
   };
-
 
   const [date, setDate] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
@@ -115,12 +111,10 @@ export default function BookSlot() {
     const userId = await AsyncStorage.getItem("userId");
     const token = await AsyncStorage.getItem("token");
 
-
-
     const onDateChange = (event, selectedDate) => {
-      setShowDatePicker(false); // close picker after selecting
+      setShowDatePicker(false);
       if (selectedDate) {
-        const formatted = selectedDate.toISOString().split("T")[0]; // yyyy-mm-dd
+        const formatted = selectedDate.toISOString().split("T")[0];
         setDate(formatted);
       }
     };
@@ -133,7 +127,6 @@ export default function BookSlot() {
       setLoading(false);
       return;
     }
-
 
     try {
       const response = await fetch(`${BASE_URL}/booking`, {
@@ -160,7 +153,6 @@ export default function BookSlot() {
         setLoading(false);
         return;
       }
-
       setSuccessMsg("Slot booked successfully!");
       setLoading(false);
     } catch (err) {
@@ -189,8 +181,8 @@ export default function BookSlot() {
         nestedScrollEnabled={true}
         textStyle={{ color: "white" }}
         dropDownContainerStyle={[
-          styles.dropdownContainer,   // merged styles
-          { backgroundColor: "rgb(19, 51, 121)" },  // override bg color
+          styles.dropdownContainer,
+          { backgroundColor: "rgb(19, 51, 121)" },
         ]}
       />
 
@@ -229,8 +221,8 @@ export default function BookSlot() {
             nestedScrollEnabled={true}
             textStyle={{ color: "white" }}
             dropDownContainerStyle={[
-              styles.dropdownContainer,   // merged styles
-              { backgroundColor: "rgb(19, 51, 121)" },  // override bg color
+              styles.dropdownContainer,
+              { backgroundColor: "rgb(19, 51, 121)" },
             ]}
           />
 
@@ -250,8 +242,8 @@ export default function BookSlot() {
             nestedScrollEnabled={true}
             textStyle={{ color: "white" }}
             dropDownContainerStyle={[
-              styles.dropdownContainer,   // merged styles
-              { backgroundColor: "rgb(19, 51, 121)" },  // override bg color
+              styles.dropdownContainer,
+              { backgroundColor: "rgb(19, 51, 121)" },
             ]}
           />
         </>
@@ -276,8 +268,8 @@ export default function BookSlot() {
             nestedScrollEnabled={true}
             textStyle={{ color: "white" }}
             dropDownContainerStyle={[
-              styles.dropdownContainer,   // merged styles
-              { backgroundColor: "rgb(19, 51, 121)" },  // override bg color
+              styles.dropdownContainer,
+              { backgroundColor: "rgb(19, 51, 121)" },
             ]}
           />
         </>
@@ -301,8 +293,8 @@ export default function BookSlot() {
             nestedScrollEnabled={true}
             textStyle={{ color: "white" }}
             dropDownContainerStyle={[
-              styles.dropdownContainer,   // merged styles
-              { backgroundColor: "rgb(19, 51, 121)" },  // override bg color
+              styles.dropdownContainer,
+              { backgroundColor: "rgb(19, 51, 121)" },
             ]}
           />
         </>
@@ -334,9 +326,9 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
     borderRadius: 10,
     alignSelf: "center",
-    width: 320,       // adjust width (300–350 works best)
+    width: 320,  
     height: 300,
-    overflow: "hidden",   // adjust height to shrink calendar UI
+    overflow: "hidden",
   },
   success: { color: "lightgreen", textAlign: "center", marginTop: 10 },
 });

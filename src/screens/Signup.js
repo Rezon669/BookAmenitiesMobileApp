@@ -40,7 +40,7 @@ export default function Signup({ navigation }) {
       if (!res.ok) {
         // Field level validation (show near inputs)
         if (data.details) {
-          setFieldErrors(data.details);    // For individual field errors
+          setFieldErrors(data.details); // Show field-specific errors
         }
 
         // General error (single message)
