@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { View, Text, TouchableOpacity, StyleSheet, Alert, Modal } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import BookSlot from "./BookSlot";
@@ -122,7 +122,7 @@ export default function Dashboard({ navigation }) {
     <GradientScreen>
       <View style={styles.container}>
 
-        <Text style={styles.headerTitle}>Dashboard</Text>
+        <Text style={styles.headerTitle}>Home</Text>
 
         <View style={styles.headerRow}>
 
@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#FF3B30",   // 🔴 red logout button
+    backgroundColor: "#FF3B30",
     borderRadius: 10,
     marginBottom: 20,
   },
