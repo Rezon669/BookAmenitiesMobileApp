@@ -160,21 +160,3 @@ npm run web         # run in a browser via Expo web
 const BASE_URL = "http://localhost:8080/api/book-amenities";
 ```
 `localhost` only works when running in a browser or an iOS simulator on the same machine as the backend. For an **Android emulator**, use `http://10.0.2.2:8080/api/book-amenities`; for a **physical device**, use your machine's LAN IP (e.g. `http://192.168.x.x:8080/api/book-amenities`) with both devices on the same network.
-
----
-
-## ⚠️ Known Limitations / Roadmap
-
-- **No AI chatbot integration yet** — the web frontend (Book-Amenities-UI) has a floating chat widget hitting `/chat-client`; this mobile app doesn't have an equivalent screen/component yet, so the tool-calling + RAG chatbot on the backend isn't reachable from mobile.
-- **Guest Room booking field name mismatch** — the app sends `room`, but the backend `BookingRequest` DTO expects `roomNumber`; verify this is actually persisted before relying on it.
-- **`localhost` hardcoded as the default `BASE_URL`** — works for web/iOS-simulator-only testing, but needs manual editing for Android emulator or physical device testing (see above). A `.env`-based or environment-aware config (e.g. via `expo-constants`) would remove this friction.
-- **No route/auth guarding** — `Dashboard`, `BookSlot`, and `MyBookings` don't check for a valid token before rendering; an expired/missing token just causes API calls to fail rather than redirecting to `Login`.
-- **Bottom tabs navigator installed but unused** — `@react-navigation/bottom-tabs` is a dependency but the app currently only uses a stack navigator with manual tab state inside `Dashboard.js`; could be simplified to a real tab navigator.
-- **No automated tests.**
-- Planned: AI chatbot screen (mirroring the web UI), environment-aware API config, auth-guarded navigation, fix the Guest Room field mismatch, push notifications for booking reminders.
-
----
-
-## 📄 License
-
-MIT — feel free to use this as a reference implementation for a React Native + Spring Boot booking app.
